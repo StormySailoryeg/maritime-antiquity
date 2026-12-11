@@ -5,15 +5,15 @@ export const className = `
  color: #eddbad; text-align: center;
  filter: drop-shadow(4px 8px 6px rgba(0,0,0,.65));
  .gauges {display:grid; grid-template-columns:repeat(2,1fr); gap:5px;}
- .plate {background:linear-gradient(110deg,#795024,#dbbc76 35%,#9b7035 70%,#e0bf80);border:2px solid #553718;border-radius:5px;color:#2b1c10;padding:7px;box-shadow:inset 0 0 0 2px #f0d193;letter-spacing:2px;font-size:13px;}
+ .plate {background:repeating-linear-gradient(103deg,rgba(55,36,15,.13) 0px,transparent 1px,transparent 5px),linear-gradient(110deg,#795024,#ac8c50 35%,#9b7035 70%,#b19259);border:2px solid #553718;border-radius:5px;color:#2b1c10;padding:7px;box-shadow:inset 0 0 0 2px #a88b51;letter-spacing:2px;font-size:13px;}
 `;
 const Gauge = ({label,value,id}) => {
  const valid=Number.isFinite(value)&&value>=0&&value<=100;
  const point=(a,r)=>[64+r*Math.sin(a*Math.PI/180),64-r*Math.cos(a*Math.PI/180)];
  return <svg viewBox="0 0 128 128" width="130" aria-label={label+" "+(valid?Math.round(value)+"%":"unavailable")}>
- <defs><linearGradient id={'brass-'+id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#563819"/><stop offset=".2" stopColor="#e6c881"/><stop offset=".45" stopColor="#90632b"/><stop offset=".7" stopColor="#f0d18f"/><stop offset="1" stopColor="#65421f"/></linearGradient><radialGradient id={'face-'+id}><stop stopColor="#f5e7c4"/><stop offset="1" stopColor="#c9b686"/></radialGradient></defs>
+ <defs><linearGradient id={'brass-'+id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#563819"/><stop offset=".2" stopColor="#b99a58"/><stop offset=".45" stopColor="#90632b"/><stop offset=".7" stopColor="#c3a363"/><stop offset="1" stopColor="#65421f"/></linearGradient><radialGradient id={'face-'+id}><stop stopColor="#e6d7af"/><stop offset="1" stopColor="#c9b686"/></radialGradient></defs>
  <circle cx="64" cy="64" r="62" fill={'url(#brass-'+id+')'} stroke="#442d15" strokeWidth="2"/>
- <circle cx="64" cy="64" r="57" fill="none" stroke="#f0d193"/>
+ <circle cx="64" cy="64" r="57" fill="none" stroke="#a88b51"/>
  <circle cx="64" cy="64" r="52" fill={'url(#face-'+id+')'} stroke="#573a1b" strokeWidth="2"/>
  {Array.from({length:21},(_,i)=>{const a=-135+i*13.5;const [x1,y1]=point(a,45),[x2,y2]=point(a,i%5===0?38:42);return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#42301c" strokeWidth={i%5===0?1.6:.7}/>;})}
  {[0,25,50,75,100].map((n,i)=>{const [x,y]=point(-135+i*67.5,31);return <text key={n} x={x} y={y+3} textAnchor="middle" fill="#38291a" fontSize="8">{n}</text>;})}
