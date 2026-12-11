@@ -1,7 +1,7 @@
 export const command = "/bin/date '+%H:%M:%S|%A, %d %B %Y'; /bin/date -u '+%H:%M UTC'";
 export const refreshFrequency = 1000;
 export const className = `
- top: 36px; left: 36px; width: 246px; color: #f0dfb5;
+ top: 36px; left: 36px; width: 220px; color: #f0dfb5;
  font-family: Georgia, serif; text-align: center;
  filter: drop-shadow(4px 8px 6px rgba(0,0,0,.65));
  .plate { background: repeating-linear-gradient(103deg,rgba(55,36,15,.13) 0px,transparent 1px,transparent 5px),linear-gradient(110deg,#69451e,#ac8c50 35%,#9c7135 70%,#b19259); border: 2px solid #513719; border-radius: 6px; padding: 8px; color:#281b10; box-shadow: inset 0 0 0 2px #a88b51, inset 0 0 0 4px #69451e; text-shadow: 0 1px #e7ca8a; }
@@ -14,7 +14,7 @@ export const render = ({output, error}) => {
   const valid = !error && parts.length === 3 && parts.every(Number.isFinite);
   return <div>
     
-    <svg viewBox="0 0 200 200" width="246" aria-label="Analog local time">
+    <svg viewBox="0 0 200 200" width="210" aria-label="Analog local time">
       <defs><linearGradient id="clock-brass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#513415"/><stop offset=".19" stopColor="#b99a58"/><stop offset=".43" stopColor="#9d702e"/><stop offset=".65" stopColor="#c3a363"/><stop offset="1" stopColor="#624019"/></linearGradient><radialGradient id="clock-face"><stop stopColor="#e6d7af"/><stop offset="1" stopColor="#c9b888"/></radialGradient></defs>
       <circle cx="100" cy="100" r="98" fill="url(#clock-brass)" stroke="#49331c" strokeWidth="2"/>
       <circle cx="100" cy="100" r="91" fill="none" stroke="#a88b51" strokeWidth="2"/>
