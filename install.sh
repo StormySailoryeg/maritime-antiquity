@@ -3,7 +3,7 @@ set -euo pipefail
 [ "$(uname -s)" = Darwin ] || { echo "macOS only"; exit 1; }
 root="$(cd "$(dirname "$0")" && pwd)"
 dest="$HOME/Library/Application Support/Übersicht/widgets"
-files=(maritime-black-flag-clock.jsx maritime-black-flag-engine.jsx)
+files=(maritime-black-flag-clock.jsx maritime-black-flag-engine.jsx maritime-black-flag-lunar.jsx maritime-black-flag-weather.jsx)
 for f in "${files[@]}"; do
   [ -f "$root/widgets/$f" ] || { echo "Missing source: $f"; exit 1; }
   [ ! -e "$dest/$f" ] && [ ! -L "$dest/$f" ] || { echo "Refusing to overwrite $dest/$f"; exit 1; }
